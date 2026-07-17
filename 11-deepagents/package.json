@@ -1,0 +1,23 @@
+{
+  "name": "11-deepagents-remotion",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "./node_modules/.bin/remotion studio src/index.tsx",
+    "render": "./node_modules/.bin/remotion render src/index.tsx AgentSkillsPlayful out/agent-skills.mp4",
+    "build": "./node_modules/.bin/remotion bundle src/index.tsx",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.474"
+  },
+  "devDependencies": {
+    "@remotion/cli": "^4.0.474",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "typescript": "^5.7.3"
+  }
+}
