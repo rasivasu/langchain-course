@@ -29,11 +29,12 @@ Musk's political activities, views, and statements have made him a polarizing fi
     """
 
     summary_prompt_template = PromptTemplate(
-        input_variables=["information"], template=summary_template
+        template=summary_template,
+        input_variables=["information"],
     )
 
     # llm = ChatOllama(temperature=0, model="gemma3:270m")
-    llm = ChatOpenAI(temperature=0, model="gpt-5")
+    llm = ChatOpenAI(temperature=0, model="gpt-4")
     chain = summary_prompt_template | llm
 
     response: AIMessage = chain.invoke(input={"information": information})
