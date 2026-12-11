@@ -1,12 +1,14 @@
+from typing import Any
+
 from dotenv import load_dotenv
+
+load_dotenv()
 from langchain.agents import create_agent
 from langchain.tools import tool
-from langchain_core.messages import HumanMessage
+from langchain_core.messages import AnyMessage, HumanMessage
 from langchain_core.tools.base import BaseTool
 from langchain_openai import ChatOpenAI
 from tavily import TavilyClient
-
-load_dotenv()
 
 tavily: TavilyClient = TavilyClient()
 
@@ -31,13 +33,12 @@ agent = create_agent(model=llm, tools=tools)
 
 def main() -> None:
     print("Hello from langchain-course!")
-    result = agent.invoke(
-        {
-            "messages": HumanMessage(
-                content="Search for 3 job postings for a VP of Product Engineering in Bangalore on linkedin and list their details"
-            )
-        }  # type: ignore
-    )
+    messages: list[AnyMessage | dict[str, Any]] = [
+        HumanMessage(
+            content="Search for 3 job postings for a VP of Product Engineering in Bangalore on linkedin and list their details"
+        )
+    ]
+    result = agent.invoke({"messages": messages})
     print(result)
 
 
